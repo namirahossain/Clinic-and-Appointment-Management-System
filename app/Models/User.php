@@ -49,4 +49,19 @@ class User extends Authenticatable
     {
         return $this->hasOne(Doctor::class);
     }
+
+    public function bookedAppointments(): HasMany
+    {
+        return $this->hasMany(Appointment::class, 'booked_by');
+    }
+
+    public function labResults(): HasMany
+    {
+        return $this->hasMany(LabResult::class, 'entered_by');
+    }
+
+    public function reminders(): HasMany
+    {
+        return $this->hasMany(Reminder::class);
+    }
 }

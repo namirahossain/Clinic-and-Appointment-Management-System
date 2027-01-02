@@ -37,18 +37,44 @@ class Doctor extends Model
     {
         return $this->belongsTo(Department::class);
     }
+
     public function schedules(): HasMany
-{
-    return $this->hasMany(DoctorSchedule::class);
-}
+    {
+        return $this->hasMany(DoctorSchedule::class);
+    }
 
-public function scheduleExceptions(): HasMany
-{
-    return $this->hasMany(ScheduleException::class);
-}
+    public function scheduleExceptions(): HasMany
+    {
+        return $this->hasMany(ScheduleException::class);
+    }
 
-public function slots(): HasMany
-{
-    return $this->hasMany(Slot::class);
-}
+    public function slots(): HasMany
+    {
+        return $this->hasMany(Slot::class);
+    }
+    
+    public function appointments(): HasMany
+    {
+        return $this->hasMany(Appointment::class);
+    }
+
+    public function waitlistEntries(): HasMany
+    {
+        return $this->hasMany(WaitlistEntry::class);
+    }
+
+    public function queueTokens(): HasMany
+    {
+        return $this->hasMany(QueueToken::class);
+    }
+
+    public function followUps(): HasMany
+    {
+        return $this->hasMany(FollowUp::class);
+    }
+
+    public function feedback(): HasMany
+    {
+        return $this->hasMany(Feedback::class);
+    }
 }
